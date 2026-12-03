@@ -12,6 +12,12 @@ const Reloj: React.FC = () =>{
         setInstantes([...instantes, nuevoInstante]);
     }
 
+    const borrarInstante = (instanteABorrar: Date) =>{
+        setInstantes(instantes.filter(
+            (instante) => instante.getTime() !== instanteABorrar.getTime()
+        ));
+    }
+
     useEffect(()=>{
         const interval = setInterval(()=>{
             const now = new Date();
@@ -32,6 +38,9 @@ const Reloj: React.FC = () =>{
                 {instantes.map((instante) => (
                     <li key={instante.getTime()}>
                         {instante.toLocaleString()}
+                        <button onClick={() => borrarInstante(instante)}>
+                            Borrar
+                        </button>
                     </li>
                 ))}
             </ul>
