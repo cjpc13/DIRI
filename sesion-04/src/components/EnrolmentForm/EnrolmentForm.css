@@ -1,0 +1,79 @@
+
+.enrolForm {
+    max-width: 420px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+.enrolForm h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2563eb;
+}
+
+.enrolForm label {
+    display: inline-block;
+    width: 100px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.enrolForm input[type="text"] {
+    width: calc(100% - 110px);
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.enrolForm input[type="text"]:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 4px rgba(37, 99, 235, 0.3);
+}
+
+.enrolForm input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.enrolForm input[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+.enrolForm label.message {
+    display: block;
+    width: auto;
+    margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+    .enrolForm {
+        margin: 25px 15px;
+        padding: 20px;
+    }
+
+    .enrolForm label {
+        width: 100%;
+    }
+
+    .enrolForm input[type="text"] {
+        width: 100%;
+    }
+}
