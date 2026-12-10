@@ -10,7 +10,7 @@ const NavigationMenu: React.FC = () => {
 
     return(
         <nav className="navigation-menu">
-            <NavLink to="/items" end>
+            <NavLink to="/items">
                 Productos
             </NavLink>
 
