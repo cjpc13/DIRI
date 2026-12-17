@@ -1,0 +1,21 @@
+.programs {
+    max-width: 482px;
+    width: calc(100% - 30px);
+    margin: 35px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.programs label {
+    font-weight: bold;
+}
+
+.programs select {
+    padding: 8px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
