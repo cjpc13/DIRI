@@ -29,6 +29,12 @@ function App() {
         setStudent(newStudent);
     };
 
+    const handleStudentRemoved = (student: Student): void => {
+        student.program === "UG"
+            ? setUGEnrolments(prev => Math.max(0, prev - 1))
+            : setPGEnrolments(prev => Math.max(0, prev - 1));
+    };
+
     return (
         <div className="App">
             <div className="programs">
@@ -62,7 +68,10 @@ function App() {
                 onStudentChanged={handleStudentChanged}
             />
 
-            <EnrolList student={student} />
+            <EnrolList
+                student={student}
+                onStudentRemoved={handleStudentRemoved}
+            />
         </div>
     );
 }

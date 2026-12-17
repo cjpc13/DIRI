@@ -11,32 +11,15 @@ import {
     DataGridRow,
     DataGridCell,
     createTableColumn,
-    type TableColumnDefinition
+    type TableColumnDefinition,
 } from "@fluentui/react-components";
+
+import { MdEdit, MdDelete } from "react-icons/md";
 
 interface EnrolListProps {
     student?: Student;
+    onStudentRemoved: (student: Student) => void;
 }
-
-const columns: TableColumnDefinition<Student>[] = [
-    createTableColumn<Student>({
-        columnId: "firstName",
-        renderHeaderCell: () => "Nombre",
-        renderCell: (item) => item.firstName
-    }),
-
-    createTableColumn<Student>({
-        columnId: "lastName",
-        renderHeaderCell: () => "Apellidos",
-        renderCell: (item) => item.lastName
-    }),
-
-    createTableColumn<Student>({
-        columnId: "program",
-        renderHeaderCell: () => "Estudios",
-        renderCell: (item) => item.program
-    })
-];
 
 function EnrolList(props: EnrolListProps) {
     const [items, setItems] = useState<Student[]>([]);
@@ -51,12 +34,66 @@ function EnrolList(props: EnrolListProps) {
                     id: crypto.randomUUID()
                 };
 
-                // Sincronizamos la nueva matrícula recibida mediante props.
                 // eslint-disable-next-line react-hooks/set-state-in-effect
                 setItems(prev => [...prev, student]);
             }
         }
     }, [props.student]);
+
+    const handleEdit = (_item: Student): void => {
+        // Se implementará en las siguientes diapositivas.
+    };
+
+    const handleDelete = (item: Student): void => {
+        setItems(prev => prev.filter(i => i.id !== item.id));
+        props.onStudentRemoved(item);
+    };
+
+    const columns: TableColumnDefinition<Student>[] = [
+        createTableColumn<Student>({
+            columnId: "firstName",
+            renderHeaderCell: () => "Nombre",
+            renderCell: (item) => item.firstName
+        }),
+
+        createTableColumn<Student>({
+            columnId: "lastName",
+            renderHeaderCell: () => "Apellidos",
+            renderCell: (item) => item.lastName
+        }),
+
+        createTableColumn<Student>({
+            columnId: "program",
+            renderHeaderCell: () => "Estudios",
+            renderCell: (item) => item.program
+        }),
+
+        createTableColumn<Student>({
+            columnId: "actions",
+            renderHeaderCell: () => "Acciones",
+            renderCell: (item) => (
+                <div className="row-actions">
+                    <button
+                        type="button"
+                        className="edit-button"
+                        aria-label={`Editar ${item.firstName}`}
+                        onClick={() => handleEdit(item)}
+                    >
+                        <MdEdit />
+                    </button>
+
+                    <button
+                        type="button"
+                        className="delete-button"
+                        aria-label={`Borrar ${item.firstName}`}
+                        onClick={() => handleDelete(item)}
+                    >
+                        <MdDelete />
+                    </button>
+                </div>
+            )
+        })
+    ];
 
     return (
         <div className="enrolList">
