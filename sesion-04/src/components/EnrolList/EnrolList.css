@@ -1,0 +1,43 @@
+
+.enrolList {
+    width: min(900px, calc(100% - 30px));
+    margin: 35px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+.enrolList [role="grid"] {
+    width: 100%;
+    min-width: 400px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.enrolList [role="columnheader"] {
+    background-color: #eff6ff;
+    color: #1f2937;
+    font-weight: bold;
+    padding: 14px 16px;
+}
+
+.enrolList [role="gridcell"] {
+    padding: 12px 16px;
+    color: #374151;
+    border-top: 1px solid #e5e7eb;
+}
+
+.enrolList [role="row"]:hover [role="gridcell"] {
+    background-color: #f8fafc;
+}
+
+@media (max-width: 480px) {
+    .enrolList {
+        padding: 10px;
+        margin: 20px auto;
+    }
+}

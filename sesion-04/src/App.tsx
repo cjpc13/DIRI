@@ -1,32 +1,70 @@
-import { useState, type ChangeEvent } from 'react';
-import './App.css'
-import EnrolmentForm from './components/EnrolmentForm/EnrolmentForm'
 
-function App(){
-  const [program, setProgram] = useState("UG");
-  const [enrolments, setEnrolments] = useState(0);
+import { useState, type FormEvent } from 'react';
+import './App.css';
+import EnrolmentForm from './components/EnrolmentForm/EnrolmentForm';
+import EnrolList from './components/EnrolList/EnrolList';
+import type { Student } from './entities/Student';
 
-  const handleChangeProgram = (event:ChangeEvent<HTMLSelectElement>) => {
-    setProgram(event.target.value);
-  };
+function App() {
+    const [program, setProgram] = useState("UG");
+    const [ugEnrolments, setUGEnrolments] = useState(0);
+    const [pgEnrolments, setPGEnrolments] = useState(0);
+    const [student, setStudent] = useState<Student | undefined>(undefined);
 
-  const handleChangeEnrolments = (updateEnrolments: number) =>{
-    setEnrolments(updateEnrolments);
-  }
+    const handleChangeProgram = (event: FormEvent<HTMLLIElement>) => {
+        setProgram((event.target as HTMLInputElement).value);
+    };
 
-  return(
-    <div className="App">
-      <div className="programs">
-        <label>Selecciona el tipo de estudio:</label>
-        <select className="appDropDowns" onChange={handleChangeProgram} value={program}>
-          <option value="UG">Grado</option>
-          <option value="PG">Postgrado</option>
-        </select>
-        <div>Matriculaciones actuales: {enrolments}</div>
-      </div>
-      <EnrolmentForm chosenProgram={program} onChangeEnrolments={handleChangeEnrolments} currentEnrolments={enrolments}/>
-    </div>
-  )
+    const handleChangeEnrolments = (updateEnrolments: number) => {
+        program === "UG"
+            ? setUGEnrolments(updateEnrolments)
+            : setPGEnrolments(updateEnrolments);
+    };
+
+    const selectedEnrolments = (): number => {
+        return program === "UG" ? ugEnrolments : pgEnrolments;
+    };
+
+    const handleStudentChanged = (newStudent: Student) => {
+        setStudent(newStudent);
+    };
+
+    return (
+        <div className="App">
+            <div className="programs">
+                <ul className="ulEnrol">
+                    <li className="parentLabels" onChange={handleChangeProgram}>
+                        <input
+                            type="radio"
+                            value="UG"
+                            name="programGroup"
+                            defaultChecked
+                        />
+                        Grado
+
+                        <input
+                            type="radio"
+                            className="radioSel"
+                            value="PG"
+                            name="programGroup"
+                        />
+                        Postgrado
+                    </li>
+
+                    <li>Matriculaciones actuales: {selectedEnrolments()}</li>
+                </ul>
+            </div>
+
+            <EnrolmentForm
+                chosenProgram={program}
+                onChangeEnrolments={handleChangeEnrolments}
+                currentEnrolments={selectedEnrolments()}
+                onStudentChanged={handleStudentChanged}
+            />
+
+            <EnrolList student={student} />
+        </div>
+    );
 }
 
 export default App;
