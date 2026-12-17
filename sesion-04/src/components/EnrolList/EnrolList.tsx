@@ -19,6 +19,7 @@ import { MdEdit, MdDelete } from "react-icons/md";
 interface EnrolListProps {
     student?: Student;
     onStudentRemoved: (student: Student) => void;
+    onStudentEditing: (student: Student) => void;
 }
 
 function EnrolList(props: EnrolListProps) {
@@ -26,22 +27,27 @@ function EnrolList(props: EnrolListProps) {
 
     useEffect(() => {
         if (props.student) {
-            const currentID = props.student.id;
+            const editado = props.student;
 
-            if (currentID === undefined) {
+            if (editado.id === undefined) {
                 const student: Student = {
-                    ...props.student,
+                    ...editado,
                     id: crypto.randomUUID()
                 };
 
                 // eslint-disable-next-line react-hooks/set-state-in-effect
                 setItems(prev => [...prev, student]);
+            } else {
+                // eslint-disable-next-line react-hooks/set-state-in-effect
+                setItems(prev => prev.map(s =>
+                    s.id === editado.id ? editado : s
+                ));
             }
         }
     }, [props.student]);
 
-    const handleEdit = (_item: Student): void => {
-        // Se implementará en las siguientes diapositivas.
+    const handleEdit = (item: Student): void => {
+        props.onStudentEditing(item);
     };
 
     const handleDelete = (item: Student): void => {

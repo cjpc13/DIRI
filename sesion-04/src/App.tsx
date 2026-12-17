@@ -10,6 +10,7 @@ function App() {
     const [ugEnrolments, setUGEnrolments] = useState(0);
     const [pgEnrolments, setPGEnrolments] = useState(0);
     const [student, setStudent] = useState<Student | undefined>(undefined);
+    const [editingStudent, setEditingStudent] = useState<Student>();
 
     const handleChangeProgram = (event: FormEvent<HTMLLIElement>) => {
         setProgram((event.target as HTMLInputElement).value);
@@ -35,6 +36,11 @@ function App() {
             : setPGEnrolments(prev => Math.max(0, prev - 1));
     };
 
+    const handleStudentEditing = (student: Student): void => {
+        setProgram(student.program);
+        setEditingStudent({ ...student });
+    };
+
     return (
         <div className="App">
             <div className="programs">
@@ -44,7 +50,8 @@ function App() {
                             type="radio"
                             value="UG"
                             name="programGroup"
-                            defaultChecked
+                            checked={program === "UG"}
+                            readOnly
                         />
                         Grado
 
@@ -53,6 +60,8 @@ function App() {
                             className="radioSel"
                             value="PG"
                             name="programGroup"
+                            checked={program === "PG"}
+                            readOnly
                         />
                         Postgrado
                     </li>
@@ -66,11 +75,13 @@ function App() {
                 onChangeEnrolments={handleChangeEnrolments}
                 currentEnrolments={selectedEnrolments()}
                 onStudentChanged={handleStudentChanged}
+                editingStudent={editingStudent}
             />
 
             <EnrolList
                 student={student}
                 onStudentRemoved={handleStudentRemoved}
+                onStudentEditing={handleStudentEditing}
             />
         </div>
     );
